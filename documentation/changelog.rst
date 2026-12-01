@@ -29,11 +29,8 @@ agentsmgr 1.0a21 (2026-12-01)
 Enhancements
 ------------
 
-- Add opt-in Antigravity coder support to population: renders the
-  Antigravity MCP configuration and namespace note, ships the
-  event-loop discovery shim with bounded shutdown and normalized
-  exit codes, and pins its lifecycle with ported tests. Older
-  installs warn and skip the unknown coder instead of failing.
+- Add opt-in Antigravity coder support to population: render the MCP configuration and namespace note, ship the event-loop discovery shim with bounded shutdown and normalized exit codes, and pin its lifecycle with ported tests.
+
 
 agentsmgr 1.0a20 (2026-11-14)
 =============================
