@@ -1,1 +1,0 @@
-Add opt-in Antigravity coder support to population: render the MCP configuration and namespace note, ship the event-loop discovery shim with bounded shutdown and normalized exit codes, and pin its lifecycle with ported tests.
