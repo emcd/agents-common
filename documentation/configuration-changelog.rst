@@ -42,10 +42,38 @@ Workflow (manual; no Towncrier for this file):
   sections).
 
 
-Unreleased
-==========
+v1.0a21 (2026-12-01)
+====================
 
-(No entries.)
+Curated consumer-facing summary of material configuration and template
+changes since ``v1.0a20``. Not a full commit history. Package code
+changes in this release are limited to Antigravity population support
+(see :doc:`changelog`).
+
+Enhancements
+------------
+
+- Update runbook tracks the template at HEAD by default; releases
+  are curation checkpoints, not sync points (pin ``--vcs-ref`` only
+  to reproduce an exact run).
+- Opt-in Antigravity coder: new ``coders`` choice rendering
+  ``mcp_config.json`` plus a namespace note; with no Antigravity
+  entry the templated exclusion renders nothing.
+- Delegated-review restructure: per-role procedures for Author,
+  Reviewer, and Integrator; Rules of Engagement (bounded review
+  rounds, approval persistence); Notifications and Packets;
+  Tier-2 and Operator escalation; Commit and Rebase Guidance.
+  Packet handoff renamed to Merge Request Packet throughout.
+- History classification before synchronizing, with a refreshed
+  handoff procedure and a held-handoff route for shared history
+  that must never be rewritten.
+- Review-evidence contract with Tier-1 coverage ledger, and an
+  explicit Tier-2 engagement trigger (Tier-1 approval final by
+  default, one-line justification to engage).
+- Push-gate rules: never push commits under review to protected
+  branches or any shared or review-visible ref; autosquash only
+  after final approval (with ``rebase --abort`` recovery if a
+  preview leaves a rebase in progress).
 
 
 v1.0a20 (2026-11-14)

@@ -39,7 +39,12 @@ sources/agentsmgr/
 ├── cmdbase.py          # Shared command helpers / configuration load
 ├── core.py             # Display and stream adaptation
 ├── detection.py        # Project configuration detection
-├── population.py       # populate + generate commands
+├── population/        # populate + generate commands (hub + submodules)
+│   ├── __init__.py
+│   ├── commands.py
+│   ├── configurations.py
+│   ├── copying.py
+│   └── linking.py
 ├── generator.py        # components/ → distribution/ rendering
 ├── operations.py       # Git exclude and filesystem helpers
 ├── instructions.py     # Instruction fetch from configured git sources
@@ -47,6 +52,7 @@ sources/agentsmgr/
 ├── userdata.py         # Per-user population helpers
 ├── exceptions.py       # Package exception hierarchy
 ├── renderers/          # Coder-specific path and format contracts
+│   ├── antigravity.py
 │   ├── base.py
 │   ├── claude.py
 │   ├── codex.py
