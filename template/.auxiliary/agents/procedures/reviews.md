@@ -113,7 +113,7 @@ remains the reviewer responsibility.
 ### Review Response Packet
 
 - Verdict: approve or request changes, at the exact reviewed tip (commit hash).
-- Blocking items: file:line, violated property, and discharge condition for each.
+- Blocking items: file:line, violated property, reachable path showing the defect is triggerable, and material consequence -- with evidence and the smallest sufficient discharge condition.
 - Coverage ledger: what was inspected, at what tip, with what evidence, what was not verified.
 - Escalation recommendation with reason, if any.
 - Prior-approval assessment: one sentence identifying any prior approval and whether the delta affects it.
@@ -183,6 +183,8 @@ When in doubt about whether to escalate, ask Operator.
 
 ## Operator Escalation
 
+Escalation holds the procedure. The Author stops and awaits Operator direction, then resumes as directed.
+
 - A reviewer needs to raise a new finding on the initial review scope after two substantive rounds.
     - Hold approval while a credible late release blocker is pending admission.
     - State the violated property and the concrete release consequence.
@@ -190,9 +192,10 @@ When in doubt about whether to escalate, ask Operator.
 - Total review rounds exceed six.
     - Author escalates for direction before beginning a seventh.
     - This is not automatic approval or a waiver of open findings.
+    - Resumption requires a written operator disposition fixing the candidate, the consolidated blockers, accepted and deferred risks, and one capped verification return with stop conditions.
+    - The capped return is the next authorized implementation and verification cycle, not an approval. Acknowledgment alone is not resumption; the pause grants no fresh substantive rounds, and the causal-effect test still decides what is admittable.
     - (See "Bounded Review Cycles" section.)
 - Doubt about whether to engage Tier-2 Reviewer. (See "Tier-2 Escalation" section.)
-- Escalation holds the procedure. The Author stops and awaits Operator direction, then resumes as directed.
 - Approval to push a merged commit stack to a protected branch (`master`/`release-*`) on a Github remote.
 - Author or reviewer session in need of compaction.
 
@@ -227,6 +230,8 @@ After two substantive rounds, only new findings on the fixups for initial
 findings are admitted. Causal-effect test: a defect introduced or exposed by
 the fixup's changed behavior belongs in that round; an unfinished original
 finding stays open without being relabeled as new.
+
+Citing a materially similar approval requires stating the contract, topology, and consequence differences that actually change it.
 
 A reviewer who needs to raise a new finding on the initial review scope after
 two substantive rounds must escalate to the operator. Hold approval while a
