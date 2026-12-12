@@ -1,5 +1,7 @@
 # Delegated Reviews
 
+This procedure governs delegated review only: an author requesting review from reviewers working in other repositories or clones. Directly tasked work under operator supervision needs no packet or tier: implement, validate, and report. OpenSpec proposal requirements still apply where triggered.
+
 ## Roles and Responsibilities
 
 - **Author:** Creator of changeset. (For code, designs, proposals, etc....)
@@ -87,7 +89,7 @@ If no criteria for tier-2 escalation are satisfied, then skip to step 8.
 
 ## Notifications and Packets
 
-Review packets are routed by Author directly to the reviewer; they are not routed through Integrator. The final reviewer's approval notice to the Integrator is an intentional exception: it saves the Integrator checking for reviewer approval. Reviewers never exchange packets with each other; the Operator may override routing at any time.
+Review packets are routed by Author directly to the reviewer; they are not routed through Integrator. The final reviewer's approval notice to the Integrator is an intentional exception: it saves the Integrator checking for reviewer approval. Reviewers never exchange packets with each other; the Operator may override routing at any time. Give the reviewer precisely crafted context, never session history.
 
 ### Review Request Packet
 
@@ -116,7 +118,7 @@ remains the reviewer responsibility.
 - Blocking items: file:line, violated property, reachable path showing the defect is triggerable, and material consequence -- with evidence and the smallest sufficient discharge condition.
 - Coverage ledger: what was inspected, at what tip, with what evidence, what was not verified.
 - Escalation recommendation with reason, if any.
-- Prior-approval assessment: one sentence identifying any prior approval and whether the delta affects it.
+- Prior-approval assessment: one sentence identifying any prior approval, whether the delta affects it, and what it costs if wrong.
 - Related packets may share one evidence attachment with separate verdicts.
 
 ### Merge Request Packet
@@ -264,7 +266,7 @@ Use a first-class follow-up commit when:
 - the fix spans or refactors code introduced by two or more in-stack commits,
 - the operator requests a distinct design change.
 
-Name the review finding or rationale in the first-class follow-up commit message or review reply so reviewers know why it is not a fixup.
+Name the review finding or rationale in the first-class follow-up commit message or review reply so reviewers know why it is not a fixup. If any finding is unclear, clarify all unclear items with the reviewer before implementing any.
 
 Author holds targeted fixups in place until **final** approval.
 - Each fixup stays visible on the branch in the context of its target commit, which preserves review visibility for the response.
@@ -379,6 +381,8 @@ If the result is wrong, recover with `git reset --hard ORIG_HEAD` — git sets `
 - Suggest code snippets, exact designs, and logic flows as part of feedback, to reduce rounds lost to miscommunication.
 - Give the required outcome and accept an equivalent fix; suggestions are not prescriptive.
 - Do not dictate what a reviewer reviews.
+- A silent contract is not permission: judge unspecified behavior by reasonable expectation, graded by effect.
+- Acknowledge what is solid and must not change.
 
 ### Evidence Contract
 

@@ -14,8 +14,8 @@ Priority: High
 
 #### Scenario: Tag versioning scheme
 - **WHEN** releases are published
-- **THEN** repository supports agents-N tag versioning
-- **AND** uses sequential numbering (agents-1, agents-2, etc.)
+- **THEN** repository supports v-prefixed PEP 440-style tag versioning
+- **AND** uses sequential numbering (v1.0a20, v1.0a21, etc.)
 
 #### Scenario: Version pinning
 - **WHEN** CLI tooling pulls configurations
