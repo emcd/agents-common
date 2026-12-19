@@ -92,14 +92,52 @@ Also, ensure that at least one news fragment exists under `.auxiliary/data/townc
         hatch version rc
         git commit -am "Version: $(hatch version)"
 
-4.  **Tag Release Candidate**:
+4.  **Push Branch and Quality Assurance**: Record the branch and commit, push, and monitor only the QA push run for that exact commit:
 
-        git tag -m "Release candidate v$(hatch version)." v$(hatch version)
+        branch="release-<major>.<minor>"
+        sha="$(git rev-parse HEAD)"
+        git push -u origin "$branch"
 
-5.  **Push Branch and Tag**: Push release branch and tag to upstream:
+    Wait ~10 seconds for GitHub to trigger the workflow, then positively
+    select the QA push run for that branch and commit (time is only a
+    secondary check, never identity):
 
-        git push -u origin release-<major>.<minor>
-        git push --tags
+        gh run list --workflow=qa --branch "$branch" --event push --commit "$sha" --limit 5 --json databaseId,headSha,headBranch,event,status,conclusion,url
+
+    Stop for human direction on a missing or ambiguous match, a query
+    error, or any run whose head SHA, branch, or event does not match
+    the pushed commit. Watch the selected run:
+
+        gh run watch <qa-run-id> --compact --interval 30 --exit-status
+
+    Then verify the watched run explicitly before proceeding:
+
+        gh run view <qa-run-id> --json status,conclusion,headSha,headBranch,event
+
+    Require status completed and conclusion success with head SHA, branch,
+    and push event matching the pushed commit. On nonzero exit, a failed
+    verification, or a mismatched run, fetch failed logs (`gh run view
+    <qa-run-id> --log-failed`) and stop for human direction.
+
+5.  **Tag Release Candidate**: Only after QA passes, record the tag, create it on the verified commit, verify it, and push only its full ref:
+
+        tag="v$(hatch version)"
+        git tag -m "Release candidate v$(hatch version)." "$tag" "$sha"
+
+    If tag creation fails (for example, the tag already exists on an
+    older commit), stop for human direction. Do not run the push line.
+    An existing tag is reused only on explicit direction, and only after
+    verifying it already resolves to the QA-verified SHA. Establish the
+    tag target before pushing:
+
+        test "$(git rev-parse "$tag^{commit}")" = "$sha"
+
+    If the tag does not resolve to the QA-verified SHA, stop for human
+    direction. Push only the intended tag ref:
+
+        git push origin "refs/tags/$tag"
+
+    If the push fails, stop for human direction before advancing.
 
 6.  **Setup Next Development Cycle**: Return to `master` and prepare for next version:
 
@@ -128,16 +166,77 @@ Also, ensure that at least one news fragment exists under `.auxiliary/data/townc
         hatch --env develop run towncrier build --keep --version $(hatch version)
         git commit -am "Update changelog for v$(hatch version)."
 
-4.  **Release Tag**: Create signed release tag:
+4.  **Push Branch and Quality Assurance**: Record the branch and commit, push, and monitor only the QA push run for that exact commit:
 
-        git tag -m "<description>" v$(hatch version)
+        branch="release-<major>.<minor>"
+        sha="$(git rev-parse HEAD)"
+        git push origin "$branch"
 
-5.  **Push Release**: Push release branch and tag to upstream:
+    Wait ~10 seconds for GitHub to trigger the workflow, then positively
+    select the QA push run for that branch and commit (time is only a
+    secondary check, never identity):
 
-        git push origin release-<major>.<minor>
-        git push --tags
+        gh run list --workflow=qa --branch "$branch" --event push --commit "$sha" --limit 5 --json databaseId,headSha,headBranch,event,status,conclusion,url
 
-6.  **Monitor Release**: Wait for the release workflow to complete successfully. Check the GitHub Actions tab to monitor progress.
+    Stop for human direction on a missing or ambiguous match, a query
+    error, or any run whose head SHA, branch, or event does not match
+    the pushed commit. Watch the selected run:
+
+        gh run watch <qa-run-id> --compact --interval 30 --exit-status
+
+    Then verify the watched run explicitly before proceeding:
+
+        gh run view <qa-run-id> --json status,conclusion,headSha,headBranch,event
+
+    Require status completed and conclusion success with head SHA, branch,
+    and push event matching the pushed commit. On nonzero exit, a failed
+    verification, or a mismatched run, fetch failed logs (`gh run view
+    <qa-run-id> --log-failed`) and stop for human direction.
+
+5.  **Release Tag**: Only after QA passes, record the tag, create it on the verified commit, verify it, and push only its full ref:
+
+        tag="v$(hatch version)"
+        git tag -m "<description>" "$tag" "$sha"
+
+    If tag creation fails (for example, the tag already exists on an
+    older commit), stop for human direction. Do not run the push line.
+    An existing tag is reused only on explicit direction, and only after
+    verifying it already resolves to the QA-verified SHA. Establish the
+    tag target before pushing:
+
+        test "$(git rev-parse "$tag^{commit}")" = "$sha"
+
+    If the tag does not resolve to the QA-verified SHA, stop for human
+    direction. Push only the intended tag ref:
+
+        git push origin "refs/tags/$tag"
+
+    If the push fails, stop for human direction before monitoring or
+    advancing.
+
+6.  **Monitor Release**: Identify the release workflow run for the exact pushed tag ref and require its successful completion before cleanup:
+
+        gh run list --workflow=release --branch "$tag" --event push --commit "$sha" --limit 5 --json databaseId,headSha,headBranch,event,status,conclusion,displayTitle,url
+
+    Stop for human direction on a missing or ambiguous match or a query
+    error. A run matching only SHA and push event is not sufficient: two
+    tags can point at the same commit, so an older tag's green run must
+    never authorize this cleanup. Watch the selected run:
+
+        gh run watch <release-run-id> --compact --interval 30 --exit-status
+
+    Then verify the tag identity explicitly from the run itself:
+
+        gh run view <release-run-id> --json status,conclusion,headSha,headBranch,event,displayTitle
+
+    Require status completed and conclusion success with head SHA and push
+    event matching the tagged commit, plus positive tag evidence: headBranch
+    equals the pushed tag (tag-triggered push runs carry the tag name
+    there; displayTitle is shown as a cross-check, never as sole identity).
+    If the tag identity cannot be verified from the run, stop for human
+    direction. On nonzero exit, a failed verification, or a mismatched run,
+    fetch failed logs and stop for human direction. Do not proceed to
+    cleanup until the intended tag's release run has succeeded.
 
 7.  **Post-Release Cleanup**: Clean up news fragments and push:
 
@@ -181,16 +280,77 @@ Also, ensure that at least one news fragment exists under `.auxiliary/data/townc
         hatch --env develop run towncrier build --keep --version $(hatch version)
         git commit -am "Update changelog for v$(hatch version)."
 
-6.  **Patch Tag**: Create signed patch tag:
+6.  **Push Branch and Quality Assurance**: Record the branch and commit, push, and monitor only the QA push run for that exact commit:
 
-        git tag -m "<description>" v$(hatch version)
+        branch="release-<major>.<minor>"
+        sha="$(git rev-parse HEAD)"
+        git push origin "$branch"
 
-7.  **Push Patch**: Push release branch and tag to upstream:
+    Wait ~10 seconds for GitHub to trigger the workflow, then positively
+    select the QA push run for that branch and commit (time is only a
+    secondary check, never identity):
 
-        git push origin release-<major>.<minor>
-        git push --tags
+        gh run list --workflow=qa --branch "$branch" --event push --commit "$sha" --limit 5 --json databaseId,headSha,headBranch,event,status,conclusion,url
 
-8.  **Monitor Release**: Wait for the release workflow to complete successfully. Check the GitHub Actions tab to monitor progress.
+    Stop for human direction on a missing or ambiguous match, a query
+    error, or any run whose head SHA, branch, or event does not match
+    the pushed commit. Watch the selected run:
+
+        gh run watch <qa-run-id> --compact --interval 30 --exit-status
+
+    Then verify the watched run explicitly before proceeding:
+
+        gh run view <qa-run-id> --json status,conclusion,headSha,headBranch,event
+
+    Require status completed and conclusion success with head SHA, branch,
+    and push event matching the pushed commit. On nonzero exit, a failed
+    verification, or a mismatched run, fetch failed logs (`gh run view
+    <qa-run-id> --log-failed`) and stop for human direction.
+
+7.  **Patch Tag**: Only after QA passes, record the tag, create it on the verified commit, verify it, and push only its full ref:
+
+        tag="v$(hatch version)"
+        git tag -m "<description>" "$tag" "$sha"
+
+    If tag creation fails (for example, the tag already exists on an
+    older commit), stop for human direction. Do not run the push line.
+    An existing tag is reused only on explicit direction, and only after
+    verifying it already resolves to the QA-verified SHA. Establish the
+    tag target before pushing:
+
+        test "$(git rev-parse "$tag^{commit}")" = "$sha"
+
+    If the tag does not resolve to the QA-verified SHA, stop for human
+    direction. Push only the intended tag ref:
+
+        git push origin "refs/tags/$tag"
+
+    If the push fails, stop for human direction before monitoring or
+    advancing.
+
+8.  **Monitor Release**: Identify the release workflow run for the exact pushed tag ref and require its successful completion before cleanup:
+
+        gh run list --workflow=release --branch "$tag" --event push --commit "$sha" --limit 5 --json databaseId,headSha,headBranch,event,status,conclusion,displayTitle,url
+
+    Stop for human direction on a missing or ambiguous match or a query
+    error. A run matching only SHA and push event is not sufficient: two
+    tags can point at the same commit, so an older tag's green run must
+    never authorize this cleanup. Watch the selected run:
+
+        gh run watch <release-run-id> --compact --interval 30 --exit-status
+
+    Then verify the tag identity explicitly from the run itself:
+
+        gh run view <release-run-id> --json status,conclusion,headSha,headBranch,event,displayTitle
+
+    Require status completed and conclusion success with head SHA and push
+    event matching the tagged commit, plus positive tag evidence: headBranch
+    equals the pushed tag (tag-triggered push runs carry the tag name
+    there; displayTitle is shown as a cross-check, never as sole identity).
+    If the tag identity cannot be verified from the run, stop for human
+    direction. On nonzero exit, a failed verification, or a mismatched run,
+    fetch failed logs and stop for human direction. Do not proceed to
+    cleanup until the intended tag's release run has succeeded.
 
 9.  **Post-Release Cleanup**: Clean up news fragments and push:
 

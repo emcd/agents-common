@@ -8,10 +8,10 @@ examples. For language-neutral testing principles, see the
 <a id="core-testing-principles"></a>
 ## Core Testing Principles
 
-- **Dependency Injection Over Monkey-Patching**: This codebase uses immutable objects that prevent monkey-patching by design. Use dependency injection patterns instead.
+- **Dependency Injection Over Monkey-Patching**: This codebase uses immutable objects that prevent monkey-patching by design. Use dependency injection patterns instead. See the [smallest-sufficient-test guidance](tests.md#smallest-sufficient-test) for the common rule.
 - **Performance-Conscious Resource Use**: I/O performance is important. Prefer in-memory filesystems (e.g., `pyfakefs`) over ones backed by higher-latency storage (temporary directories).
-- **Avoid Monkey-Patching**: Try to avoid monkey-patching entirely. Any exceptions to this rule should be discussed and documented on a case-by-case basis.
-- **100% Coverage Goal**: Always aim for 100% line and branch coverage. Use `# pragma: no cover` only as a last resort after exhausting dependency injection and architectural alternatives.
+- **Avoid Monkey-Patching**: Try to avoid monkey-patching entirely. Any exceptions are narrow and justified — standard-library or external boundaries (e.g. `inspect.currentframe`, third-party transports) — and must be discussed and documented on a case-by-case basis.
+- **Coverage as a Signal**: Treat coverage as a signal for untested behavior, not a target that justifies elaborate fixtures. Platform branches follow the common [coverage strategy](tests.md#coverage-strategy) — affected-platform validation or a recorded blocker for supported-but-untestable platforms, exemption only for genuinely unsupported or explicitly out-of-scope platforms. Use `# pragma: no cover` only as a last resort with documented justification.
 
 <a id="anti-patterns-to-avoid"></a>
 ## Anti-Patterns to Avoid
@@ -46,7 +46,7 @@ examples. For language-neutral testing principles, see the
 <a id="test-organization"></a>
 ## Test Organization
 
-Test files should use a systematic numbering system to enforce execution order and logical grouping.
+Test files should use a systematic numbering system to order execution economically in default serial runs that follow collection order — cheaper or more fundamental tests fail before expensive or complicated ones — while keeping each test independent: numbering orders execution but must never create dependencies between tests. This is a convention, not a guarantee across explicit CLI file selection, collection plugins, or parallel execution.
 
 <a id="test-directory-structure"></a>
 ### Test Directory Structure
@@ -387,13 +387,13 @@ Test error conditions and recovery paths:
 
 - **Abstract methods** with `NotImplementedError`
 - **Defensive code** that's impossible to trigger
-- **Platform-specific branches** that can't be tested in current environment
+- **Genuinely unsupported or explicitly out-of-scope platforms** — supported platforms you cannot test locally instead require affected-platform validation or a recorded blocker, never an exemption
 - **Last resort only** - prefer dependency injection
 
 <a id="100-coverage-standards"></a>
-### 100% Coverage Standards
+### Coverage Standards
 
-Target 100% line and branch coverage systematically:
+Target systematic line and branch coverage as a signal for untested behavior:
 
     @pytest.mark.asyncio
     async def test_development_mode_missing_package():
@@ -402,7 +402,7 @@ Target 100% line and branch coverage systematically:
             info = await module.prepare( 'nonexistent-package' )
             assert info.editable is True  # Development mode verified
 
-Every line and branch should be covered by tests. Use `# pragma: no cover` only as a last resort.
+Treat coverage shortfalls as prompts to investigate untested behavior, not as mandates for elaborate fixtures. Use `# pragma: no cover` only as a last resort with documented justification.
 
 <a id="pre-commit-validation"></a>
 ## Pre-Commit Validation

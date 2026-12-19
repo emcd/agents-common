@@ -39,3 +39,7 @@ Project validation should cover the following outcomes:
 All required validation commands must pass before contributions can be accepted.
 If Git pre-commit and pre-push hooks are installed for a project, they should
 automatically enforce a portion of this workflow.
+
+A green rerun does not close an unexplained failure. Record intermittent or
+otherwise unexplained failures, investigate them before merging, and do not
+treat a subsequent pass as evidence the underlying problem is gone.

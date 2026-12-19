@@ -111,6 +111,15 @@ section states how those rules apply in Rust crates.
 - External unit tests are still unit tests. Requiring public contracts does
   not mean every test must be a multi-crate integration or end-to-end check.
 
+Follow the common [smallest-sufficient-test rule](tests.md#smallest-sufficient-test):
+default to focused unit tests of observable behavior. For clocks, process
+drivers, and other ambient dependencies, introduce narrow seams (a controlled
+clock, a fake child process) rather than driving real time or real processes.
+Do not widen public APIs or add test-only exports for coverage. The inline
+`#[cfg(test)]` conditions below regulate private inline access to
+crate-private items (including the one-test limit); they do not authorize
+externally visible test helpers, which are prohibited outright.
+
 <a id="inline-cfg-test"></a>
 ### Inline `#[cfg(test)]` Modules
 

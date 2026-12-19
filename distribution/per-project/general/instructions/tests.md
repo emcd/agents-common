@@ -17,6 +17,25 @@ For Python-specific commands and examples, see the
 - Align tests with capability contracts so they remain stable when internal
   organization changes.
 
+<a id="smallest-sufficient-test"></a>
+## Smallest Sufficient Test
+
+Default to focused unit tests of observable behavior. Inject dependencies explicitly and substitute small fakes or contract-level mocks for external I/O, clocks, and process boundaries when the real implementation is not what the test needs to verify.
+
+Reserve integration and smoke tests for behavior that cannot be verified at a smaller scope, such as real OS, protocol, or component interoperability. Avoid mocks that assert incidental call order or private implementation details. Ordering that a contract itself promises is observable behavior and may be asserted; incidental call sequences may not.
+
+<a id="integration-smoke-justification"></a>
+### Integration and Smoke Test Justification
+
+Each integration or smoke test names the contract it verifies, the material consequence of regression, and why a smaller test cannot verify the behavior.
+
+<a id="readiness-without-wall-time"></a>
+## Readiness Without Wall Time
+
+Never use elapsed wall time as evidence of readiness, ordering, or non-occurrence. A supervisor reporting a service active does not mean the service accepts operations; an elapsed sleep does not mean work completed.
+
+Synchronize on the actual condition instead: prefer a handshake the dependency signals, a barrier both sides observe, or a bounded poll of the actual condition. A timeout bounds how long to wait — it never constitutes success, and an expired poll is a failed test. Test deadline logic with a controlled clock, not with real sleeps.
+
 <a id="public-contracts-and-internal-visibility"></a>
 ## Public Contracts and Internal Visibility
 
@@ -112,6 +131,10 @@ Use stack-specific overlays for command wrappers and tooling conventions.
 - Treat coverage as a quality signal, not a substitute for thoughtful test
   design.
 - Cover normal behavior, error behavior, and boundary behavior.
+- For branches covering supported platforms you cannot test locally, arrange
+  affected-platform validation or record a blocker — do not claim the branch
+  exempt. Genuinely unsupported or explicitly out-of-scope platforms are
+  exempt.
 - Use exclusion pragmas only as a last resort and document why they are needed.
 
 <a id="troubleshooting-approach"></a>
