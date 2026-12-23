@@ -74,6 +74,7 @@ Markdown (`README.md`) is the target format across both Rust and Python reposito
 
 ## Guardrails
 
+- **Respect Copier template ownership:** Do not hand-create `LICENSE` or hand-copy `LICENSE.txt` (`LICENSE.txt` is delivered by the project Copier templates — `rust-project-common`, `python-project-common`, and language-agnostic equivalents — via `copier update`). Do not hand-edit Copier-answered fields (`description`, `enable_publication`, etc.) in manifests (`Cargo.toml`, `pyproject.toml`), template-rendered blurb/badge/catalog blocks, or `.auxiliary/configuration/copier-answers.yaml` — drive those changes through `copier update --data ...` per the governing template's `documentation/applying-template-updates.md` runbook.
 - Never invent flags, features, installation methods, or package-registry badges (crates.io, docs.rs, PyPI) that are not backed by the repository's publication configuration. Keep Copier-provisioned GitHub badges (`Tests Status`, `Last Commit`, etc.) intact even on pre-push local repositories so they do not cause Copier sync conflicts and activate automatically once pushed.
 - Preserve required project links (code of conduct, license, issue tracker, documentation URLs).
 - When migrating an existing `README.rst` to `README.md`, verify that packaging metadata (`pyproject.toml` `readme` field) and any Sphinx/MyST include builds cleanly before finishing.
