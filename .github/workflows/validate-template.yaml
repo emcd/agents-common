@@ -9,8 +9,6 @@ on:
       - 'copier.yaml'
       - 'template/**'
       - 'tests/data/profiles/**'
-      - 'sources/agentsmgr/cmdbase.py'
-      - 'sources/agentsmgr/population/**'
   push:
     branches: [ 'master' ]
     paths:
@@ -19,8 +17,6 @@ on:
       - 'copier.yaml'
       - 'template/**'
       - 'tests/data/profiles/**'
-      - 'sources/agentsmgr/cmdbase.py'
-      - 'sources/agentsmgr/population/**'
   workflow_dispatch: {}
 
 jobs:
@@ -50,12 +46,14 @@ jobs:
       - name: Install Copiertv
         run: pip install copiertv
 
+      - name: Install Agentsmgr
+        run: pip install "emcd-agents>=1.0a21"
+
       - name: Validate Content Variant
         run: |
           output=$(mktemp -d)
           trap 'rm -rf "$output"' EXIT
-          hatch --env develop run \
-            agentsmgr generate \
+          agentsmgr generate \
             --answers-file "${{ matrix.answers_file }}" \
             --output "$output"
 
