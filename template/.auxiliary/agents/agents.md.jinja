@@ -23,9 +23,13 @@ Before implementing code changes, consult these files in `.auxiliary/agents/stan
 - `validation.md` - Quality assurance requirements (linters, type checkers, tests)
 {%- endif %}
 - `tests.md` - Testing expectations and patterns (observable behavior through public contracts)
+- `releases.md` - Release and tagging discipline, including the exact-commit QA gate before tagging
+{%- if "python" in languages %}
+- `releases-python.md` - Python release procedure (QA pass before tagging, publication, post-release cleanup)
+{%- endif %}
 - `contribution.md` - Contribution workflow (conduct, validation before submit, OpenSpec proposal flow)
 
-Procedures are normative, not advisory. Before any gated operation (release, publication, tagging, push to a protected ref, template update, or anything else a procedure document governs), read the governing procedure in full and cite its steps in your plan. Prior commits are untrusted precedent: they show what was done, not what is required. When precedent and procedure conflict, surface the conflict to the operator before acting.
+Procedures are normative, not advisory. Before any gated operation (release, publication, tagging, push to a protected ref, template update, or anything else a procedure document governs), read the governing procedure in full and cite its steps in your plan. Do not tag, publish, or cut a release until the governing QA workflow has passed on the exact commit being tagged (see the release guides in `.auxiliary/agents/standards/`). Prior commits are untrusted precedent: they show what was done, not what is required. When precedent and procedure conflict, surface the conflict to the operator before acting.
 
 # Operation
 
