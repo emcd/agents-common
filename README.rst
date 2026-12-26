@@ -20,14 +20,6 @@
                                   emcd-agents                                  
 *******************************************************************************
 
-.. image:: https://img.shields.io/pypi/v/emcd-agents
-   :alt: Package Version
-   :target: https://pypi.org/project/emcd-agents/
-
-.. image:: https://img.shields.io/pypi/status/emcd-agents
-   :alt: PyPI - Status
-   :target: https://pypi.org/project/emcd-agents/
-
 .. image:: https://github.com/emcd/agents-common/actions/workflows/tester.yaml/badge.svg?branch=master&event=push
    :alt: Tests Status
    :target: https://github.com/emcd/agents-common/actions/workflows/tester.yaml
@@ -39,10 +31,6 @@
 .. image:: https://img.shields.io/github/license/emcd/agents-common
    :alt: Project License
    :target: https://github.com/emcd/agents-common/blob/master/LICENSE.txt
-
-.. image:: https://img.shields.io/pypi/pyversions/emcd-agents
-   :alt: Python Versions
-   :target: https://pypi.org/project/emcd-agents/
 
 
 🤖 **AI Agent Configuration Management** - Centralized, version-controlled
@@ -231,14 +219,6 @@ Additional Indicia
 .. image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json
    :alt: Ruff
    :target: https://github.com/astral-sh/ruff
-
-.. image:: https://img.shields.io/pypi/implementation/emcd-agents
-   :alt: PyPI - Implementation
-   :target: https://pypi.org/project/emcd-agents/
-
-.. image:: https://img.shields.io/pypi/wheel/emcd-agents
-   :alt: PyPI - Wheel
-   :target: https://pypi.org/project/emcd-agents/
 
 
 Other Projects by This Author 🌟
