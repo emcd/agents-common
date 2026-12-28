@@ -27,6 +27,7 @@ Before editing, identify the repository's primary audience:
 - Open every **public** repository's description immediately below the top badges with a single standard Unicode mascot glyph followed by a bold, plain-language pitch:
   - Example: `<mascot> **Concise pitch** — one plain sentence stating what the project does.`
 - Follow with at most one short paragraph establishing scope and key boundaries, with zero presumed internal knowledge.
+- **Do not tout the implementation language for executables, tools, or servers:** say “an MCP server” or “a CLI tool”, not “a Rust MCP server” — the language badge in `Additional Indicia` already conveys it. *(For **libraries**, naming the target language is appropriate because callers import it in that language.)*
 - Use **standard Unicode** glyphs only (never Nerd Fonts Private Use Area codepoints, which render as missing-glyph boxes on GitHub and crates.io).
 - Keep the project's mascot and summary blurb synchronized with the `Other Projects by This Author` catalog in the Copier templates (`rust-project-common`, `python-project-common`).
 - Do not leave template placeholder stubs (`TODO: Provide project description...` or `.. todo::`) in a project README — replace stubs with real project prose (and do not hand-edit template-owned catalog/badge sections that will be overwritten on Copier sync).
@@ -40,19 +41,21 @@ Before editing, identify the repository's primary audience:
 ## Progressive Disclosure & Hard Ban List
 
 - **Length target:** ~120–220 lines of **project-authored content** for public repositories (250-line soft ceiling, **excluding** Copier-rendered badge blocks and the `Other Projects by This Author` catalog; public template repositories may also exceed slightly when explaining template fill-in). Push deep material to linked docs:
-  - Full CLI flags, configuration tables, and operational runbooks → `documentation/usage.md` (or Sphinx/Rustdoc guides).
+  - Full CLI flags, configuration tables, developer/contributor workflow tooling (e.g., dev-reload wrappers such as `mcp-revolver`, local build/test loops), and operational runbooks → `documentation/usage.md` (or Sphinx/Rustdoc/maintainer guides).
   - Code-local architecture, invariants, and constraints → nearest subsystem `src/**/README.md`.
   - Release history and version-to-version migration notes → `CHANGELOG.md`.
+- **Frame features around user-facing benefits**, not raw technical labels or internal shorthand — explain *why* a capability matters to the reader (e.g., headless/CI portability rather than bare “CPU screenshots”).
 - **Never include in a top-level README:**
   - Private notebook selectors or todo IDs (e.g., `repo:proposals/...`, `todos/foo/1`). Where a spec or design has graduated into the repository (`documentation/specifications/...`), link the public document instead; where it has not graduated, drop the reference rather than paraphrasing private proposals.
   - Internal fleet process jargon (`slice 1`, `cutover`, in-flight proposal prose, or unapplied roadmap claims).
-  - Deep implementation internals (internal state-machine stages, lock/gate mechanics, `.index` file layouts, Landlock rule lattices, CAS/LFS plumbing).
+  - Deep implementation internals, internal dependencies, and mutable default asset names (e.g., internal crate/engine names, state-machine stages, lock/gate mechanics, `.index` file layouts, Landlock rule lattices, CAS/LFS plumbing, or specific bundled font names that rot when defaults change).
   - Inline changelogs or multi-version migration guides.
   - Exhaustive tool/command/flag catalogs duplicated from `documentation/`.
 
 ## Links, Anchors & MyST Compatibility
 
 - **Published package READMEs (crates.io, docs.rs, PyPI):** Package archives typically omit `documentation/`. When linking from a published package's top-level `README.md` to non-packaged repository files (`documentation/...`, `LICENSE.txt`, etc.), use **absolute canonical URLs** (published docs URLs or `https://github.com/<owner>/<repo>/blob/master/...`) and keep the README self-contained enough for registry readers.
+- **External protocols and standards:** Link external protocol or specification references directly where mentioned so readers are not left guessing unfamiliar terminology.
 - **Markdown purity:** Keep `README.md` free of RST directives and substitutions.
 - **Headings and anchors:** Keep heading depth within MyST auto-anchor depth (`myst_heading_anchors = 3`, i.e. `#` through `###`). Top-level READMEs do not need explicit `a-id` anchors (and when included in Sphinx, inherit MyST heading anchors — do not duplicate IDs).
 - **Heading emojis:** Acceptable as a top-level README template convention, but **do not link to emoji-bearing headings by `#fragment`** (emoji pollutes auto-generated anchors), and keep emoji headings out of `documentation/common` guides.
@@ -74,7 +77,7 @@ Markdown (`README.md`) is the target format across both Rust and Python reposito
 
 ## Guardrails
 
-- **Respect Copier template ownership:** Do not hand-create `LICENSE` or hand-copy `LICENSE.txt` (`LICENSE.txt` is delivered by the project Copier templates — `rust-project-common`, `python-project-common`, and language-agnostic equivalents — via `copier update`). Do not hand-edit Copier-answered fields (`description`, `enable_publication`, etc.) in manifests (`Cargo.toml`, `pyproject.toml`), template-rendered blurb/badge/catalog blocks, or `.auxiliary/configuration/copier-answers.yaml` — drive those changes through `copier update --data ...` per the governing template's `documentation/applying-template-updates.md` runbook.
+- **Respect Copier template ownership:** Do not hand-create `LICENSE` or hand-copy `LICENSE.txt` (`LICENSE.txt` is delivered by the project Copier templates — `rust-project-common`, `python-project-common`, and language-agnostic equivalents — via `copier update`). Do not hand-edit Copier-answered fields (`description`, `mascot_glyph`, `enable_publication`, etc.) in manifests (`Cargo.toml`, `pyproject.toml`), template-rendered blurb/badge/catalog blocks, or `.auxiliary/configuration/copier-answers.yaml` — drive those changes through `copier update --data ...` (or `--data-file`) per the governing template's `documentation/applying-template-updates.md` runbook.
 - Never invent flags, features, installation methods, or package-registry badges (crates.io, docs.rs, PyPI) that are not backed by the repository's publication configuration. Keep Copier-provisioned GitHub badges (`Tests Status`, `Last Commit`, etc.) intact even on pre-push local repositories so they do not cause Copier sync conflicts and activate automatically once pushed.
 - Preserve required project links (code of conduct, license, issue tracker, documentation URLs).
 - When migrating an existing `README.rst` to `README.md`, verify that packaging metadata (`pyproject.toml` `readme` field) and any Sphinx/MyST include builds cleanly before finishing.
