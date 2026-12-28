@@ -17,6 +17,7 @@
 directory = "tests/data/profiles"
 
 [options]
-template-directory = "template"
+template-directory = "."
+vcs-ref = "HEAD"
 preserve = false
 unsafe = false
