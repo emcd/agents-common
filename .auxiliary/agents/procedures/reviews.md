@@ -261,6 +261,8 @@ automatic approval or a waiver of open findings.
 These rules are topology-independent and apply regardless of hierarchy depth.
 The escalation valves are operator-facing; project guidance names the operator.
 
+A capped verification return authorises the whole cycle, not a single pass. Within it, the author may apply a reviewer-supplied delta as a fixup and request reverification of it, including by the other tier, without returning to the operator. A return to the operator is required only for a new substantive finding outside fixup-causal scope, or where no reviewer-supplied delta is available for a reappearing blocker. The reappearance of a blocker for which a tier has supplied a delta is part of the cycle, not an escalation.
+
 ## Commit Guidance
 
 ### Fixups and Follow-ups
@@ -268,6 +270,8 @@ The escalation valves are operator-facing; project guidance names the operator.
 When feedback targets one specific commit in the current review stack, use `git commit --fixup <target-hash>`.
 - This applies even when the review stack has only one commit.
 - Do not directly amend reviewed commits while review is in progress; fixup commits preserve review visibility until the stack is ready for final cleanup.
+
+Fixup marking applies to proposal review rounds as well as code review stacks. A commit whose purpose is to address a reviewer's findings is a fixup! on the commit under review, not a standalone commit, and this holds whether the reviewed artefact is code or an OpenSpec proposal.
 
 A fixup is valid only when the entire fix belongs to code introduced by one target commit in the current stack.
 - Prefer a fixup wherever one is valid: fixups vanish at fold time, leaving the target's substantive message intact.
