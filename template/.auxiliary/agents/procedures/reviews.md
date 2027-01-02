@@ -261,6 +261,8 @@ automatic approval or a waiver of open findings.
 These rules are topology-independent and apply regardless of hierarchy depth.
 The escalation valves are operator-facing; project guidance names the operator.
 
+A capped verification return authorises the whole cycle, not a single pass. Within it, the author may apply a reviewer-supplied delta as a fixup and request reverification of it, including by the other tier, without returning to the operator. A return to the operator is required only for a new substantive finding outside fixup-causal scope, or where no reviewer-supplied delta is available for a reappearing blocker. The reappearance of a blocker for which a tier has supplied a delta is part of the cycle, not an escalation.
+
 ## Commit Guidance
 
 ### Fixups and Follow-ups
