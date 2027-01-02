@@ -271,6 +271,8 @@ When feedback targets one specific commit in the current review stack, use `git 
 - This applies even when the review stack has only one commit.
 - Do not directly amend reviewed commits while review is in progress; fixup commits preserve review visibility until the stack is ready for final cleanup.
 
+Fixup marking applies to proposal review rounds as well as code review stacks. A commit whose purpose is to address a reviewer's findings is a fixup! on the commit under review, not a standalone commit, and this holds whether the reviewed artefact is code or an OpenSpec proposal.
+
 A fixup is valid only when the entire fix belongs to code introduced by one target commit in the current stack.
 - Prefer a fixup wherever one is valid: fixups vanish at fold time, leaving the target's substantive message intact.
 - By contrast, narrative fix commits ("round 2", "review feedback") persist as noise in the folded history.
