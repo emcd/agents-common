@@ -106,7 +106,7 @@ Use an OPSX skill when the request mentions a proposal, spec, or plan; introduce
 
 - Use `git status` to ensure all relevant changes are in the changeset.
 - Commits are acceptable review artifacts when implementation work is delegated by a human operator, coordinator, tech lead, or documented project workflow. Otherwise, ask before committing.
-- Do **not** merge, push, publish review branches, or modify shared branches without explicit human approval.
+- Do **not** push, publish review branches, or modify shared or protected remote branches without explicit human approval. Merging an approved, cleaned stack into a local integration branch needs no separate operator approval when the integrator checks in `procedures/reviews.md` pass.
 - Do **not** bypass commit safety checks (e.g., `--no-verify`, `--no-gpg-sign`) unless the user explicitly approves doing so.
 - If a commit hook rejects a commit, assume no commit was created unless Git clearly reports otherwise. Fix the hook finding, restage the intended files, and rerun the same `git commit` command.
 - Use present tense, imperative mood verbs (e.g., "Fix" not "Fixed").
