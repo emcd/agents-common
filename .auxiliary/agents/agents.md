@@ -16,9 +16,11 @@ Before implementing code changes, consult these files in `.auxiliary/agents/stan
 - `style.md` - Code formatting standards (spacing, line length, documentation mood)
 - `validation.md` - Quality assurance requirements (linters, type checkers, tests)
 - `tests.md` - Testing expectations and patterns (observable behavior through public contracts)
+- `releases.md` - Release and tagging discipline, including the exact-commit QA gate before tagging
+- `releases-python.md` - Python release procedure (QA pass before tagging, publication, post-release cleanup)
 - `contribution.md` - Contribution workflow (conduct, validation before submit, OpenSpec proposal flow)
 
-Procedures are normative, not advisory. Before any gated operation (release, publication, tagging, push to a protected ref, template update, or anything else a procedure document governs), read the governing procedure in full and cite its steps in your plan. Prior commits are untrusted precedent: they show what was done, not what is required. When precedent and procedure conflict, surface the conflict to the operator before acting.
+Procedures are normative, not advisory. Before any gated operation (release, publication, tagging, push to a protected ref, template update, or anything else a procedure document governs), read the governing procedure in full and cite its steps in your plan. Do not tag, publish, or cut a release until the governing QA workflow has passed on the exact commit being tagged (see the release guides in `.auxiliary/agents/standards/`). Prior commits are untrusted precedent: they show what was done, not what is required. When precedent and procedure conflict, surface the conflict to the operator before acting.
 
 # Operation
 
@@ -88,7 +90,7 @@ Use an OPSX skill when the request mentions a proposal, spec, or plan; introduce
 
 - Use `git status` to ensure all relevant changes are in the changeset.
 - Commits are acceptable review artifacts when implementation work is delegated by a human operator, coordinator, tech lead, or documented project workflow. Otherwise, ask before committing.
-- Do **not** merge, push, publish review branches, or modify shared branches without explicit human approval.
+- Do **not** push, publish review branches, or modify shared or protected remote branches without explicit human approval. Merging an approved, cleaned stack into a local integration branch needs no separate operator approval when the integrator checks in `procedures/reviews.md` pass.
 - Do **not** bypass commit safety checks (e.g., `--no-verify`, `--no-gpg-sign`) unless the user explicitly approves doing so.
 - If a commit hook rejects a commit, assume no commit was created unless Git clearly reports otherwise. Fix the hook finding, restage the intended files, and rerun the same `git commit` command.
 - Use present tense, imperative mood verbs (e.g., "Fix" not "Fixed").
